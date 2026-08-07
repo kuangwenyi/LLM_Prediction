@@ -1,0 +1,201 @@
+{
+  "G1a": {
+    "written_by": "code/14_claude_audit.py",
+    "csv": "tables/tableG1a_provider_robustness.csv",
+    "reason": "Table G1a carries both providers, so it is built in the stage that loads the Claude arrays and runs after this one."
+  },
+  "M1": [
+    {
+      "quadrant": "Non-stationary x Low (4:1)",
+      "p_star": 0.2,
+      "flag_all_1k": 49923.16523889428,
+      "net_benefit": {
+        "LLM/G1": 0.56,
+        "XGB": 5083.46,
+        "LR/raw": 7049.96,
+        "LR/priors": 3781.09,
+        "Flag-All": 0.0
+      },
+      "winner": "LR/raw"
+    },
+    {
+      "quadrant": "Non-stationary x High (12:1)",
+      "p_star": 0.07692307692307693,
+      "flag_all_1k": 18721.18696458536,
+      "net_benefit": {
+        "LLM/G1": -1.8,
+        "XGB": -49.46,
+        "LR/raw": -529.45,
+        "LR/priors": -55.64,
+        "Flag-All": 0.0
+      },
+      "winner": "Flag-All"
+    },
+    {
+      "quadrant": "Stationary x Low (4:1)",
+      "p_star": 0.2,
+      "flag_all_1k": 49861.333333333336,
+      "net_benefit": {
+        "LLM/G1": 3.53,
+        "XGB": 8032.0,
+        "LR/raw": 9642.67,
+        "Ensemble": 10650.67,
+        "Flag-All": 0.0
+      },
+      "winner": "Ensemble"
+    },
+    {
+      "quadrant": "Stationary x High (12:1)",
+      "p_star": 0.07692307692307693,
+      "flag_all_1k": 18698.0,
+      "net_benefit": {
+        "LLM/G1": -1.8,
+        "XGB": -60.0,
+        "LR/raw": -100.0,
+        "Ensemble": 102.0,
+        "Flag-All": 0.0
+      },
+      "winner": "Ensemble"
+    }
+  ],
+  "N2": {
+    "manifest": {
+      "design": "fully date-disjoint chronological folds (Train<Cal<Eval<OOT), submitted sizes",
+      "within_end": "2021-04-29 23:59:59",
+      "train_end": "2021-04-01 01:50:00",
+      "cal_start": "2021-04-01 02:00:00",
+      "eval_start": "2021-04-10 20:17:00",
+      "train_n": 263505,
+      "cal_n": 5000,
+      "eval_n": 15000,
+      "train_cancel_mean": 0.3809643080776456,
+      "cal_cancel_mean": 0.2766,
+      "eval_cancel_mean": 0.33953333333333335,
+      "prior_weight": 50,
+      "eval_rows_file": "llm_row_data_v8_chrono_eval.json",
+      "cal_rows_file": "chrono_cal_rows.json"
+    },
+    "flag_all_1k": 23116.333333333332,
+    "n": 15000,
+    "rows": [
+      {
+        "architecture": "LLM/G1",
+        "auc": 0.778347447281711,
+        "min_p": 0.28,
+        "flag_rate": 1.0,
+        "cost_1k": 23116.333333333332,
+        "vs_flag_all": 1.7999999999992724
+      },
+      {
+        "architecture": "LR/raw",
+        "auc": 0.7806982712642062,
+        "min_p": 0.05,
+        "flag_rate": 0.9967333333333334,
+        "cost_1k": 23079.0,
+        "vs_flag_all": -37.33333333333212
+      },
+      {
+        "architecture": "LR/priors",
+        "auc": 0.7699569277215469,
+        "min_p": 0.0,
+        "flag_rate": 0.9912666666666666,
+        "cost_1k": 23144.333333333332,
+        "vs_flag_all": 28.0
+      },
+      {
+        "architecture": "LR/full",
+        "auc": 0.7566885286651029,
+        "min_p": 0.0,
+        "flag_rate": 0.9939333333333333,
+        "cost_1k": 23212.0,
+        "vs_flag_all": 95.66666666666788
+      },
+      {
+        "architecture": "XGBoost",
+        "auc": 0.7073757969536878,
+        "min_p": 0.0,
+        "flag_rate": 0.9972,
+        "cost_1k": 23172.333333333336,
+        "vs_flag_all": 56.00000000000364
+      },
+      {
+        "architecture": "LightGBM",
+        "auc": 0.7274032460254608,
+        "min_p": 0.0,
+        "flag_rate": 0.9983333333333333,
+        "cost_1k": 23212.0,
+        "vs_flag_all": 95.66666666666788
+      },
+      {
+        "architecture": "XGB+LGB+LR ensemble",
+        "auc": 0.7714912836245332,
+        "min_p": 0.051754385964912275,
+        "flag_rate": 0.9986666666666667,
+        "cost_1k": 23121.0,
+        "vs_flag_all": 4.666666666667879
+      }
+    ]
+  },
+  "N3": {
+    "windows": [
+      [
+        0,
+        28
+      ],
+      [
+        30,
+        58
+      ],
+      [
+        45,
+        73
+      ],
+      [
+        61,
+        89
+      ]
+    ],
+    "rows": [
+      {
+        "window": [
+          "2021-04-30",
+          "2021-05-28"
+        ],
+        "n": 21075,
+        "auc": 0.8165833695494713,
+        "flag_rate": 1.0,
+        "vs_flag_all": 0.0
+      },
+      {
+        "window": [
+          "2021-05-30",
+          "2021-06-27"
+        ],
+        "n": 20995,
+        "auc": 0.822652902992516,
+        "flag_rate": 1.0,
+        "vs_flag_all": 0.0
+      },
+      {
+        "window": [
+          "2021-06-14",
+          "2021-07-12"
+        ],
+        "n": 22968,
+        "auc": 0.7859472471258736,
+        "flag_rate": 1.0,
+        "vs_flag_all": 0.0
+      },
+      {
+        "window": [
+          "2021-06-30",
+          "2021-07-28"
+        ],
+        "n": 26452,
+        "auc": 0.7378139619658433,
+        "flag_rate": 1.0,
+        "vs_flag_all": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "G1": {
+    "n": 15000,
+    "mean_input_tokens": 330.0,
+    "mean_output_tokens": 9.0,
+    "p95_input_tokens": 286.0,
+    "max_output_tokens": 10,
+    "usd_per_1000_shipments": 1.8
+  },
+  "A1": {
+    "n": 15000,
+    "mean_input_tokens": 298.9,
+    "mean_output_tokens": 16.0,
+    "p95_input_tokens": 302.0,
+    "max_output_tokens": 16,
+    "usd_per_1000_shipments": 1.7345
+  },
+  "pricing": {
+    "model": "gpt-4o-2024-08-06",
+    "usd_per_M_input": 5.0,
+    "usd_per_M_output": 15.0,
+    "source": "GPT-4o launch list price; cost is the actual billed API cost (see INFERENCE_COST_MEMO.md)"
+  },
+  "note": "G1 envelope reflects billed request tokens (incl. overhead); usd_per_1000_shipments=1.80 is the billed cost."
+}

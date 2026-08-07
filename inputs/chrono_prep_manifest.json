@@ -1,0 +1,16 @@
+{
+  "design": "fully date-disjoint chronological folds (Train<Cal<Eval<OOT), submitted sizes",
+  "within_end": "2021-04-29 23:59:59",
+  "train_end": "2021-04-01 01:50:00",
+  "cal_start": "2021-04-01 02:00:00",
+  "eval_start": "2021-04-10 20:17:00",
+  "train_n": 263505,
+  "cal_n": 5000,
+  "eval_n": 15000,
+  "train_cancel_mean": 0.3809643080776456,
+  "cal_cancel_mean": 0.2766,
+  "eval_cancel_mean": 0.33953333333333335,
+  "prior_weight": 50,
+  "eval_rows_file": "llm_row_data_v8_chrono_eval.json",
+  "cal_rows_file": "chrono_cal_rows.json"
+}

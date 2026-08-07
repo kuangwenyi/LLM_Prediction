@@ -1,0 +1,8 @@
+Variant,Priors?,Provider,Calibration,AUC,Brier,Min,Distinct,Below p*,Flag@p*,vs Flag-All
+GPT-4o/G1 textual,Yes,OpenAI,Raw,0.810,0.181,0.1500,96,0,100.00%,+1.80
+GPT-4o/G1 isotonic,Yes,OpenAI,Isotonic,0.807,0.151,0.0977,82,0,100.00%,+1.80
+GPT-4o/G1 Platt,Yes,OpenAI,Platt,0.808,0.153,0.0071,266,"1,132",92.45%,+466
+GPT-4o/G1 Beta,Yes,OpenAI,Beta,0.810,0.152,0.0229,266,941,93.73%,+424
+GPT-4o/Naked,No,OpenAI,Raw,0.508,0.276,0.1500,8,0,100.00%,+1.80
+Sonnet 4.6/G1,Yes,Anthropic,Raw,0.819,0.175,0.2100,59,0,100.00%,+1.30
+Sonnet 4.6/Naked,No,Anthropic,Raw,0.644,0.252,0.0700,16,"1,075",92.83%,"+4,577"

@@ -1,0 +1,6 @@
+Extraction model,Features,p,In-sample R2,5-fold CV R2,Estimator
+Raw numeric only,"mileage, transit, hour, DOW, month",5,0.066,0.064,OLS
+Raw categorical only (hashed),hashed identifiers,"4,519",0.893,0.875,Ridge
+Raw numeric + raw categorical,full raw record,"4,524",0.894,0.876,Ridge
+EB priors only,eight shrunk rates,8,0.882,0.882,OLS
+EB priors + full raw,all prompt fields,"4,532",0.905,0.892,Ridge

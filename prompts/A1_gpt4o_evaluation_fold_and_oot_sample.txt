@@ -1,0 +1,40 @@
+# A1 binary-with-confidence prompt (evaluation fold and out-of-time sample)
+
+model            : gpt-4o-2024-08-06
+temperature      : 0.0
+max_tokens       : 80
+response_format  : {"type": "json_object"}
+n messages       : 1 (user)
+
+========================================================================
+
+--- role: user ---
+
+You are an expert freight operations analyst. Based on the following shipment record, predict whether this load will be CANCELED or COMPLETED.
+
+SHIPMENT RECORD:
+- Route: Origin_9414 -> Dest_4526
+- Origin: OType_0685 facility in ORegion_7836 region
+- Destination: DType_6252 facility in DRegion_9900 region
+- Distance: 311 miles
+- Planned Transit Time: 5.4 hours
+- Departure: Monday, June, hour 22:00
+- Program: Program_9468
+- Shipment Mode: Mode_9358
+- Movement Type: Movement_0501
+- Carrier (SCAC): Carrier_6328
+
+CARRIER & LANE RELIABILITY HISTORY (Bayesian Smoothed):
+- This carrier on this lane: cancel rate = 0.0000
+- This carrier overall: cancel rate = 0.3348
+- This lane overall: cancel rate = 0.4177
+
+CONTEXTUAL BASE RATES (Bayesian Smoothed):
+- Region pair cancel rate: 0.2803
+- Program cancel rate: 0.3002
+- Origin type cancel rate: 0.3526
+- Destination type cancel rate: 0.4656
+- Movement type cancel rate: 0.4070
+
+Respond with ONLY a JSON object: {"prediction": "CANCELED" or "COMPLETED", "confidence": 0.0 to 1.0}
+No explanation.

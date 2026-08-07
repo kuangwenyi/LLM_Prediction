@@ -1,0 +1,134 @@
+{
+  "gate": "carrier training-fold frequency < K",
+  "note": "Both architectures score the covered complement with the calibrated XGBoost; they differ only on the routed subset.",
+  "rows": [
+    {
+      "K": 0,
+      "n_routed": 0,
+      "min_llm_on_routed": NaN,
+      "action_equivalence_share": NaN,
+      "escalation_misclass_1k": 22008.0,
+      "fallback_misclass_1k": 22008.0,
+      "api_1k": 0.0,
+      "escalation_total_1k": 22008.0,
+      "fallback_ci95": [
+        21660.158333333333,
+        22346.391666666666
+      ],
+      "xgb_only_1k": 22008.0,
+      "flag_all_1k": 21814.333333333332
+    },
+    {
+      "K": 10,
+      "n_routed": 2001,
+      "min_llm_on_routed": 0.15,
+      "action_equivalence_share": 1.0,
+      "escalation_misclass_1k": 22017.333333333332,
+      "fallback_misclass_1k": 22017.333333333332,
+      "api_1k": 0.24012,
+      "escalation_total_1k": 22017.57345333333,
+      "fallback_ci95": [
+        21683.666666666668,
+        22351.0
+      ],
+      "xgb_only_1k": 22008.0,
+      "flag_all_1k": 21814.333333333332
+    },
+    {
+      "K": 25,
+      "n_routed": 3717,
+      "min_llm_on_routed": 0.15,
+      "action_equivalence_share": 1.0,
+      "escalation_misclass_1k": 21982.333333333332,
+      "fallback_misclass_1k": 21982.333333333332,
+      "api_1k": 0.44604,
+      "escalation_total_1k": 21982.77937333333,
+      "fallback_ci95": [
+        21655.55,
+        22311.333333333332
+      ],
+      "xgb_only_1k": 22008.0,
+      "flag_all_1k": 21814.333333333332
+    },
+    {
+      "K": 50,
+      "n_routed": 5456,
+      "min_llm_on_routed": 0.15,
+      "action_equivalence_share": 1.0,
+      "escalation_misclass_1k": 21989.333333333336,
+      "fallback_misclass_1k": 21989.333333333336,
+      "api_1k": 0.65472,
+      "escalation_total_1k": 21989.988053333334,
+      "fallback_ci95": [
+        21667.274999999998,
+        22313.725000000002
+      ],
+      "xgb_only_1k": 22008.0,
+      "flag_all_1k": 21814.333333333332
+    },
+    {
+      "K": 100,
+      "n_routed": 7520,
+      "min_llm_on_routed": 0.15,
+      "action_equivalence_share": 1.0,
+      "escalation_misclass_1k": 21942.666666666668,
+      "fallback_misclass_1k": 21942.666666666668,
+      "api_1k": 0.9024,
+      "escalation_total_1k": 21943.569066666667,
+      "fallback_ci95": [
+        21622.941666666666,
+        22260.058333333334
+      ],
+      "xgb_only_1k": 22008.0,
+      "flag_all_1k": 21814.333333333332
+    },
+    {
+      "K": 250,
+      "n_routed": 10082,
+      "min_llm_on_routed": 0.15,
+      "action_equivalence_share": 1.0,
+      "escalation_misclass_1k": 21821.333333333332,
+      "fallback_misclass_1k": 21821.333333333332,
+      "api_1k": 1.20984,
+      "escalation_total_1k": 21822.54317333333,
+      "fallback_ci95": [
+        21536.55,
+        22096.725000000002
+      ],
+      "xgb_only_1k": 22008.0,
+      "flag_all_1k": 21814.333333333332
+    },
+    {
+      "K": 500,
+      "n_routed": 11443,
+      "min_llm_on_routed": 0.15,
+      "action_equivalence_share": 1.0,
+      "escalation_misclass_1k": 21809.666666666664,
+      "fallback_misclass_1k": 21809.666666666664,
+      "api_1k": 1.37316,
+      "escalation_total_1k": 21811.039826666663,
+      "fallback_ci95": [
+        21531.883333333335,
+        22087.449999999997
+      ],
+      "xgb_only_1k": 22008.0,
+      "flag_all_1k": 21814.333333333332
+    },
+    {
+      "K": 1000,
+      "n_routed": 12106,
+      "min_llm_on_routed": 0.15,
+      "action_equivalence_share": 1.0,
+      "escalation_misclass_1k": 21812.0,
+      "fallback_misclass_1k": 21812.0,
+      "api_1k": 1.45272,
+      "escalation_total_1k": 21813.45272,
+      "fallback_ci95": [
+        21534.158333333333,
+        22089.725000000002
+      ],
+      "xgb_only_1k": 22008.0,
+      "flag_all_1k": 21814.333333333332
+    }
+  ]
+}

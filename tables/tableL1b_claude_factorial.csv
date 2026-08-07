@@ -1,0 +1,15 @@
+Cond.,Input / Output,AUC,Brier,min p,#dist,modal,Flag@p*,vs FA
+A1,Narrative + binary/confidence (original),0.792,0.292,0.150,19,0.750,100.0%,+$0
+A2,Narrative + probability-only,0.840,0.166,0.050,96,0.350,99.7%,-$105
+B1,Plain feature list + binary/confidence,0.799,0.260,0.150,18,0.750,100.0%,+$0
+B2,Plain feature list + probability-only,0.828,0.168,0.150,53,0.150,100.0%,+$0
+C1,Compact table + binary/confidence,0.793,0.308,0.150,14,0.750,100.0%,+$0
+C2,Compact table + probability-only,0.830,0.180,0.150,44,0.350,100.0%,+$0
+D1,Cost-asymmetry emphasis + binary/confidence,0.738,0.313,0.150,16,0.650,100.0%,+$0
+D2,Cost-asymmetry emphasis + probability-only,0.808,0.199,0.150,37,0.350,100.0%,+$0
+E1,Few-shot (3 examples) + binary/confidence,0.806,0.268,0.220,19,0.680,100.0%,+$0
+F1,CoT suppression + strict JSON schema,0.789,0.189,0.150,82,0.500,100.0%,+$0
+G1,Calibration emphasis + probability-only,0.831,0.155,0.040,48,0.240,99.4%,"+$1,330"
+H1,Shuffled feature order + binary/confidence,0.797,0.250,0.250,12,0.750,100.0%,+$0
+H2,Shuffled feature order + probability-only,0.793,0.194,0.150,31,0.150,100.0%,+$0
+A1 @ T=1.0,Narrative + binary/confidence (temp=1.0),0.788,0.293,0.150,21,0.750,100.0%,+$0

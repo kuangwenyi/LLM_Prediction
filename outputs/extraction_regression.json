@@ -1,0 +1,53 @@
+{
+  "n": 15000,
+  "seed": 42,
+  "n_folds": 5,
+  "ridge_alpha": 1.0,
+  "ols_max_p": 13,
+  "rows": [
+    {
+      "model": "Raw numeric only",
+      "features": "mileage, transit, hour, DOW, month",
+      "p": 5,
+      "r2_in_sample": 0.066,
+      "r2_cv5": 0.064,
+      "estimator": "OLS"
+    },
+    {
+      "model": "Raw categorical only (hashed)",
+      "features": "hashed identifiers",
+      "p": 4519,
+      "r2_in_sample": 0.893,
+      "r2_cv5": 0.875,
+      "estimator": "Ridge"
+    },
+    {
+      "model": "Raw numeric + raw categorical",
+      "features": "full raw record",
+      "p": 4524,
+      "r2_in_sample": 0.894,
+      "r2_cv5": 0.876,
+      "estimator": "Ridge"
+    },
+    {
+      "model": "EB priors only",
+      "features": "eight shrunk rates",
+      "p": 8,
+      "r2_in_sample": 0.882,
+      "r2_cv5": 0.882,
+      "estimator": "OLS"
+    },
+    {
+      "model": "EB priors + full raw",
+      "features": "all prompt fields",
+      "p": 4532,
+      "r2_in_sample": 0.905,
+      "r2_cv5": 0.892,
+      "estimator": "Ridge"
+    }
+  ],
+  "prior_tracking": {
+    "pearson_r": 0.878,
+    "ols_slope": 0.439
+  }
+}

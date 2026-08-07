@@ -1,0 +1,6 @@
+architecture,score_support,P@500 (deterministic),P@500 (expected),"P@500 (random ties, mean [95%])",TP@500,FP@500,Strictly above,Tie bin,Tie-bin rate,Cost@500 / 1k
+XGB strict cal,continuous,0.880,0.884,"0.884 [0.856, 0.910]",440,60,1,2777,0.884,"$121,730"
+LGB strict cal,continuous,0.886,0.886,"0.886 [0.862, 0.910]",443,57,14,2804,0.887,"$121,653"
+Ensemble strict,continuous,0.980,0.984,"0.983 [0.976, 0.990]",490,10,170,951,0.981,"$120,447"
+LR/raw (strict),continuous,0.978,0.979,"0.979 [0.970, 0.986]",489,11,170,1031,0.977,"$120,472"
+LLM/G1,discrete lattice,0.966,0.965,"0.965 [0.958, 0.972]",483,17,210,476,0.971,"$120,626"

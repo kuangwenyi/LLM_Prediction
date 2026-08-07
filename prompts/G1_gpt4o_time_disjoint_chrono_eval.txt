@@ -1,0 +1,35 @@
+# G1 prompt, fully time-disjoint evaluation fold (synchronous endpoint, 15,000 shipments)
+
+model            : gpt-4o-2024-08-06
+temperature      : 0.0
+max_tokens       : 80
+response_format  : {"type": "json_object"}
+n messages       : 1 (user)
+
+========================================================================
+
+--- role: user ---
+
+You are a well-calibrated probabilistic forecaster. Your task is to estimate the probability that a freight shipment will be canceled.
+
+CALIBRATION INSTRUCTION: When you say a shipment has a 70% chance of being canceled, approximately 70 out of 100 such shipments should actually be canceled. Avoid overconfidence. Use the full probability range [0, 1].
+
+SHIPMENT:
+- Route: Origin_9414 -> Dest_4526
+- Origin: OType_0685 / ORegion_7836
+- Destination: DType_6252 / DRegion_9900
+- Distance: 311 miles | Transit: 5.4 hrs
+- Departure: hour 22, day-of-week 0, month 6
+- Program: Program_9468 | Mode: Mode_9358 | Movement: Movement_0501
+- Carrier: Carrier_6328
+
+HISTORICAL RATES (Bayesian Smoothed):
+- Carrier-lane: 0.0000
+- Carrier: 0.3348
+- Lane: 0.4177
+- Region: 0.2803 | Program: 0.3002
+- Origin-type: 0.3526 | Dest-type: 0.4656
+- Movement: 0.4070
+
+Respond with ONLY a JSON object: {"cancel_probability": <float between 0.0 and 1.0>}
+No explanation.

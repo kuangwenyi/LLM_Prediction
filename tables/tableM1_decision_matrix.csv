@@ -1,0 +1,5 @@
+Quadrant (DGP x asymmetry),Fold,p*,Flag-All $/1k,LLM/G1,XGB,LR/raw,Other,Winner
+Non-stationary x Low (4:1),"OOT 67,938",0.200,"$49,923",+0.56,"+5,083","+7,050","LR/priors +3,781","LR/raw (+7,050)"
+Non-stationary x High (12:1),"OOT 67,938",0.077,"$18,721",-2,-49,-529,LR/priors -56,Flag-All (+0.00)
+Stationary x Low (4:1),"Holdout 15,000",0.200,"$49,861",+4,"+8,032","+9,643","Ensemble +10,651","Ensemble (+10,651)"
+Stationary x High (12:1),"Holdout 15,000",0.077,"$18,698",-2,-60,-100,Ensemble +102,Ensemble (+102)

@@ -1,0 +1,35 @@
+# G1 prompt, out-of-time run (Batch endpoint, 70,919 shipments)
+
+model            : gpt-4o-2024-08-06
+temperature      : 0.0
+max_tokens       : 80
+response_format  : not set
+n messages       : 1 (user)
+
+========================================================================
+
+--- role: user ---
+
+You are a well-calibrated probabilistic forecaster. Your task is to estimate the probability that a freight shipment will be canceled.
+
+CALIBRATION INSTRUCTION: When you say a shipment has a 70% chance of being canceled, approximately 70 out of 100 such shipments should actually be canceled. Avoid overconfidence. Use the full probability range [0, 1].
+
+SHIPMENT:
+- Route: Origin_4057 -> Dest_9231
+- Origin: SORT / TX
+- Destination: IB_XDOCK / TX
+- Distance: 221 miles | Transit: 4.6 hrs
+- Departure: hour 8, day-of-week 4, month 4
+- Program: EMPTY | Mode: TRUCKLOAD | Movement: ROUND_TRIP
+- Carrier: Carrier_2568
+
+HISTORICAL RATES:
+- Carrier-lane: 0.3624 (n=2)
+- Carrier: 0.3487 (n=70)
+- Lane: 0.4836 (n=51)
+- Region: 0.5508 | Program: 0.5592
+- Origin-type: 0.3618 | Dest-type: 0.6373
+- Movement: 0.4024
+
+Respond with ONLY: {"cancel_probability": <float between 0.0 and 1.0>}
+No explanation.

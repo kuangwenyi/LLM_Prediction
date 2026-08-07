@@ -1,0 +1,44 @@
+{
+  "n": 15000,
+  "fold_n": 67938,
+  "sampling_fraction": 0.2208,
+  "design": "A stratified random sample of 15,000 of the 67,938 out-of-time shipments (22.08%), allocated across the seven non-empty departure-month x quartile strata in proportion to the fold and drawn uniformly within each stratum, seed 42. Departure month and quartile are pre-treatment covariates; the cancellation label is never used to select rows.",
+  "seed": 42,
+  "prompt": "A1, shipped verbatim with the prompt payloads; single user message, gpt-4o-2024-08-06, temperature 0.0, max_tokens 80, seed 42, response_format json_object",
+  "balance": {
+    "quartile_share_gap_pp": 0.0022,
+    "cancel_rate_sample": 0.3774,
+    "cancel_rate_fold": 0.376,
+    "month_share_gap_pp": 0.0037,
+    "by_quartile": [
+      {
+        "quartile": "Q1",
+        "fold_share_pct": 24.999,
+        "sample_share_pct": 25.0,
+        "fold_cancel_rate": 0.3698,
+        "sample_cancel_rate": 0.3677
+      },
+      {
+        "quartile": "Q2",
+        "fold_share_pct": 24.999,
+        "sample_share_pct": 25.0,
+        "fold_cancel_rate": 0.3739,
+        "sample_cancel_rate": 0.3789
+      },
+      {
+        "quartile": "Q3",
+        "fold_share_pct": 24.999,
+        "sample_share_pct": 25.0,
+        "fold_cancel_rate": 0.4084,
+        "sample_cancel_rate": 0.4043
+      },
+      {
+        "quartile": "Q4",
+        "fold_share_pct": 25.002,
+        "sample_share_pct": 25.0,
+        "fold_cancel_rate": 0.3518,
+        "sample_cancel_rate": 0.3587
+      }
+    ]
+  }
+}

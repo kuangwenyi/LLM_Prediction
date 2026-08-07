@@ -1,0 +1,257 @@
+{
+  "p_star": 0.09090909090909091,
+  "llm_infer_1k": 1.8,
+  "numeric_G1": [
+    {
+      "fold": "evaluation fold (15,000)",
+      "n": 15000,
+      "auc": 0.8097,
+      "brier": 0.181,
+      "min_p": 0.15,
+      "flag_rate": 1.0,
+      "cost_1k": 21814.33,
+      "total_1k": 21816.13,
+      "vs_flag_all": 1.8
+    },
+    {
+      "fold": "out-of-time fold (15,000 of 67,938)",
+      "n": 15000,
+      "auc": 0.7752,
+      "brier": 0.1817,
+      "min_p": 0.15,
+      "flag_rate": 1.0,
+      "cost_1k": 21791.0,
+      "total_1k": 21792.8,
+      "vs_flag_all": 1.8
+    }
+  ],
+  "binary_A1": [
+    {
+      "fold": "evaluation fold (15,000)",
+      "n": 15000,
+      "flag_all_1k": 21814.33,
+      "direct_binary": {
+        "n_canceled": 5841,
+        "n_completed": 9159,
+        "action_rate": 0.3894,
+        "tp": 3189,
+        "fp": 2652,
+        "fn": 2462,
+        "tn": 6697,
+        "cost_1k": 63634.67,
+        "total_1k": 63636.47,
+        "vs_flag_all": 41822.13
+      },
+      "confidence_mapped": {
+        "rule": "p = c if CANCELED else 1 - c; flag iff p >= p*",
+        "p_star": 0.09090909090909091,
+        "min_p": 0.05,
+        "n_distinct": 16,
+        "flag_rate": 0.9915,
+        "auc": 0.7018,
+        "brier": 0.2215,
+        "cost_1k": 22211.0,
+        "total_1k": 22212.8,
+        "vs_flag_all": 398.47
+      },
+      "confidence_values": {
+        "0.65": 2292,
+        "0.68": 1,
+        "0.7": 7,
+        "0.72": 2,
+        "0.75": 2097,
+        "0.76": 4,
+        "0.85": 10295,
+        "0.86": 3,
+        "0.9": 2,
+        "0.92": 4,
+        "0.95": 267,
+        "0.97": 26
+      }
+    },
+    {
+      "fold": "out-of-time fold (15,000 of 67,938)",
+      "n": 15000,
+      "flag_all_1k": 21791.0,
+      "direct_binary": {
+        "n_canceled": 4008,
+        "n_completed": 10992,
+        "action_rate": 0.2672,
+        "tp": 2546,
+        "fp": 1462,
+        "fn": 3115,
+        "tn": 7877,
+        "cost_1k": 76094.67,
+        "total_1k": 76096.47,
+        "vs_flag_all": 54305.47
+      },
+      "confidence_mapped": {
+        "rule": "p = c if CANCELED else 1 - c; flag iff p >= p*",
+        "p_star": 0.09090909090909091,
+        "min_p": 0.05,
+        "n_distinct": 11,
+        "flag_rate": 0.8309,
+        "auc": 0.6598,
+        "brier": 0.2238,
+        "cost_1k": 38740.33,
+        "total_1k": 38742.13,
+        "vs_flag_all": 16951.13
+      },
+      "confidence_values": {
+        "0.65": 1085,
+        "0.7": 3,
+        "0.75": 1483,
+        "0.85": 9757,
+        "0.94": 9,
+        "0.95": 2640,
+        "0.98": 23
+      }
+    }
+  ],
+  "oot_sample": {
+    "n": 15000,
+    "fold_n": 67938,
+    "sampling_fraction": 0.2208,
+    "design": "a stratified random sample of the out-of-time fold, allocated across departure-month x quartile strata in proportion to the fold; every out-of-time figure is computed on it"
+  },
+  "oot_sample_manifest": {
+    "n": 15000,
+    "fold_n": 67938,
+    "sampling_fraction": 0.2208,
+    "design": "A stratified random sample of 15,000 of the 67,938 out-of-time shipments (22.08%), allocated across the seven non-empty departure-month x quartile strata in proportion to the fold and drawn uniformly within each stratum, seed 42. Departure month and quartile are pre-treatment covariates; the cancellation label is never used to select rows.",
+    "seed": 42,
+    "prompt": "A1, shipped verbatim with the prompt payloads; single user message, gpt-4o-2024-08-06, temperature 0.0, max_tokens 80, seed 42, response_format json_object",
+    "balance": {
+      "quartile_share_gap_pp": 0.0022,
+      "cancel_rate_sample": 0.3774,
+      "cancel_rate_fold": 0.376,
+      "month_share_gap_pp": 0.0037,
+      "by_quartile": [
+        {
+          "quartile": "Q1",
+          "fold_share_pct": 24.999,
+          "sample_share_pct": 25.0,
+          "fold_cancel_rate": 0.3698,
+          "sample_cancel_rate": 0.3677
+        },
+        {
+          "quartile": "Q2",
+          "fold_share_pct": 24.999,
+          "sample_share_pct": 25.0,
+          "fold_cancel_rate": 0.3739,
+          "sample_cancel_rate": 0.3789
+        },
+        {
+          "quartile": "Q3",
+          "fold_share_pct": 24.999,
+          "sample_share_pct": 25.0,
+          "fold_cancel_rate": 0.4084,
+          "sample_cancel_rate": 0.4043
+        },
+        {
+          "quartile": "Q4",
+          "fold_share_pct": 25.002,
+          "sample_share_pct": 25.0,
+          "fold_cancel_rate": 0.3518,
+          "sample_cancel_rate": 0.3587
+        }
+      ]
+    }
+  },
+  "oot_sample_representativeness": {
+    "design": "the A1 out-of-time rows are a stratified random sample of 15,000 of the 67,938 out-of-time shipments (22.08%); G1 was scored on the whole fold, so the sample can be tested by comparing G1 on the sampled and unsampled shipments",
+    "n_drawn": 15000,
+    "fold_n": 67938,
+    "halves": [
+      {
+        "subset": "full out-of-time fold",
+        "n": 67938,
+        "cancel_rate": 0.376,
+        "auc": 0.7888,
+        "min_score": 0.18,
+        "flag_rate": 1.0,
+        "flag_all_1k": 21841.38,
+        "total_1k": 21843.18,
+        "vs_flag_all": 1.8
+      },
+      {
+        "subset": "rows the A1 sample drew",
+        "n": 15000,
+        "cancel_rate": 0.3774,
+        "auc": 0.7985,
+        "min_score": 0.215,
+        "flag_rate": 1.0,
+        "flag_all_1k": 21791.0,
+        "total_1k": 21792.8,
+        "vs_flag_all": 1.8
+      },
+      {
+        "subset": "rows it did not draw",
+        "n": 52938,
+        "cancel_rate": 0.3756,
+        "auc": 0.786,
+        "min_score": 0.18,
+        "flag_rate": 1.0,
+        "flag_all_1k": 21855.66,
+        "total_1k": 21857.46,
+        "vs_flag_all": 1.8
+      }
+    ],
+    "auc_gap_drawn_minus_undrawn": 0.0125,
+    "auc_gap_ci95": [
+      0.0033,
+      0.0207
+    ],
+    "n_bootstrap": 2000,
+    "policy_identical": true,
+    "per_architecture_shift": [
+      {
+        "architecture": "LLM/G1",
+        "auc_drawn": 0.7985,
+        "auc_undrawn": 0.786,
+        "shift": 0.0125
+      },
+      {
+        "architecture": "XGB",
+        "auc_drawn": 0.7844,
+        "auc_undrawn": 0.7747,
+        "shift": 0.0097
+      },
+      {
+        "architecture": "LGB",
+        "auc_drawn": 0.7853,
+        "auc_undrawn": 0.7784,
+        "shift": 0.0069
+      },
+      {
+        "architecture": "LR/raw",
+        "auc_drawn": 0.8078,
+        "auc_undrawn": 0.7978,
+        "shift": 0.01
+      },
+      {
+        "architecture": "LR/priors",
+        "auc_drawn": 0.7801,
+        "auc_undrawn": 0.7702,
+        "shift": 0.0099
+      },
+      {
+        "architecture": "LR/full",
+        "auc_drawn": 0.7866,
+        "auc_undrawn": 0.778,
+        "shift": 0.0086
+      },
+      {
+        "architecture": "Ensemble",
+        "auc_drawn": 0.8102,
+        "auc_undrawn": 0.8009,
+        "shift": 0.0093
+      }
+    ],
+    "shift_mean": 0.0096,
+    "shift_min": 0.0069,
+    "shift_max": 0.0125,
+    "shift_is_common": true,
+    "reading": "The deployed policy is identical on both halves: G1 flags every shipment in the drawn rows, in the undrawn rows and in the fold as a whole, and realised cost differs from Flag-All by $1 per 1,000 in all three. Ranking does differ: the drawn rows are easier. They are easier for every architecture, not only the LLM -- all seven shift in the same direction by between 0.0069 and 0.0125 AUC -- so this is a property of the shipments the sampler happened to draw rather than anything selective to the LLM. It does not reach any reported number. Table 8 and Section 6.6 are computed on the whole out-of-time fold, not on this sample, and Table N4 compares A1 against G1 on the same shipments, so a difficulty shift common to both arms cancels in the contrast. What the sample cannot establish is A1's absolute level on the full window, and the paper claims none."
+  }
+}

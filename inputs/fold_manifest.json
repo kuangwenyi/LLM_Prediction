@@ -1,0 +1,95 @@
+{
+  "source": "fold sizes are the realized sizes written by the fold-construction stage, which needs the proprietary panel and is not part of this package; code/13_verify.py asserts every figure below against the manuscript",
+  "panel_file": "the partner firm's proprietary shipment panel (not released)",
+  "panel_rows": 354565,
+  "panel_depart_start": "2020-07-24 17:45:00",
+  "panel_depart_end": "2021-07-28 09:47:00",
+  "panel_cancel_rate": 0.3766,
+  "rows_dropped_for_missing_fields": 0,
+  "rows_with_a_missing_categorical_field": 6112,
+  "missing_field_handling": "encoded as an explicit missing level; no shipment is excluded",
+  "oot_cutoff": "2021-04-30 05:00:00",
+  "oot_scoring_window_rows": 70919,
+  "within_time_rows": 283646,
+  "design": "training, prompt-tuning, calibration and evaluation are mutually disjoint random samples of the panel and are NOT date-partitioned; the fully date-partitioned design is chrono_prep_manifest.json (Section 6.6, Table N2)",
+  "note": "n_drawn is the fold size the split design draws; n_analyzed is what survives fold disjointness and enters the analysis. The two differ only where a drawn shipment also belongs to another fold: the calibration fold loses 210 shipments to the evaluation fold and 876 to the out-of-time window, and the out-of-time scoring window loses the 2,981 evaluation-fold shipments that depart inside it. The training fold contains no shipment from the out-of-time window, so the empirical-Bayes priors use no out-of-time information.",
+  "folds": [
+    {
+      "fold": "training",
+      "n_drawn": 266915,
+      "n_analyzed": 266915,
+      "depart_start": "2020-07-24 17:45:00",
+      "depart_end": "2021-04-30 04:46:00",
+      "cancel_rate": 0.3766,
+      "purpose": "Fit all direct learners; estimate EB priors",
+      "features_fit_on_fold": "EB priors; XGB/LGB/LR parameters",
+      "note": "built as the residual after every other fold is removed"
+    },
+    {
+      "fold": "prompt_tuning",
+      "n_drawn": 1000,
+      "n_analyzed": 1000,
+      "depart_start": "2020-07-26 05:24:00",
+      "depart_end": "2021-07-26 05:48:00",
+      "cancel_rate": 0.363,
+      "purpose": "Design and freeze LLM prompts; Appendix L factorial cohort",
+      "features_fit_on_fold": "prompt template selection only",
+      "note": "all 1,000 were scored; 798 belong to no other fold, 164 also fall inside the out-of-time fold and 38 inside the evaluation fold"
+    },
+    {
+      "fold": "calibration",
+      "n_drawn": 5000,
+      "n_analyzed": 3914,
+      "depart_start": "2020-07-26 00:33:00",
+      "depart_end": "2021-04-30 04:25:00",
+      "cancel_rate": 0.3861,
+      "purpose": "Isotonic/Platt/Beta post-calibration of tree and LR scores",
+      "features_fit_on_fold": "calibration map only",
+      "removed": {
+        "also_in_evaluation_fold": 210,
+        "in_out_of_time_window": 876,
+        "total": 1086
+      }
+    },
+    {
+      "fold": "evaluation",
+      "n_drawn": 15000,
+      "n_analyzed": 15000,
+      "depart_start": "2020-07-25 17:41:00",
+      "depart_end": "2021-07-27 14:45:00",
+      "cancel_rate": 0.3767,
+      "purpose": "Within-time architecture comparison",
+      "features_fit_on_fold": "none (held out); LLM calibration maps are 5-fold cross-fitted here",
+      "note": "2,981 of these shipments depart inside the out-of-time window and are removed from the out-of-time fold"
+    },
+    {
+      "fold": "out_of_time",
+      "n_drawn": 70919,
+      "n_analyzed": 67938,
+      "depart_start": "2021-04-30 05:00:00",
+      "depart_end": "2021-07-28 09:47:00",
+      "cancel_rate": 0.376,
+      "purpose": "Chronological out-of-time validation; quartile audit",
+      "features_fit_on_fold": "none on OOT-test; comparators refit on OOT-train",
+      "removed": {
+        "also_in_evaluation_fold": 2981
+      }
+    }
+  ],
+  "out_of_time_training_fold": {
+    "n": 283646,
+    "rule": "sched_depart < 2021-04-30 05:00:00",
+    "cancel_rate": 0.3769,
+    "used_by": "Table 8 comparators, refit from scratch on the rows departing before the cutoff; code/13_verify.py asserts this count against the manuscript"
+  },
+  "reconciliation": {
+    "training": 266915,
+    "calibration": 3914,
+    "evaluation": 15000,
+    "out_of_time": 67938,
+    "prompt_tuning_exclusive": 798,
+    "sum": 354565,
+    "panel_rows": 354565,
+    "residual": 0
+  }
+}

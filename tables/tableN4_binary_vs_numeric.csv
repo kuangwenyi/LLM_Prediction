@@ -1,0 +1,7 @@
+Fold,Prompt / reported quantity,AUC,Min p,Action rate,vs Flag-All
+"evaluation fold (15,000)",G1 numeric probability,0.810,0.150,100.0%,+2
+"evaluation fold (15,000)",A1 direct binary label (no threshold),—,—,"38.9% (5,841 of 15,000)","+41,822"
+"evaluation fold (15,000)","A1 confidence mapped to p, flagged at p*",0.702,0.050,99.2%,+398
+"out-of-time fold (15,000 of 67,938)",G1 numeric probability,0.775,0.150,100.0%,+2
+"out-of-time fold (15,000 of 67,938)",A1 direct binary label (no threshold),—,—,"26.7% (4,008 of 15,000)","+54,305"
+"out-of-time fold (15,000 of 67,938)","A1 confidence mapped to p, flagged at p*",0.660,0.050,83.1%,"+16,951"

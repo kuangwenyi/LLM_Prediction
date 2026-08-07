@@ -1,0 +1,8 @@
+architecture,log_loss,ece_10_equal_width,ece_10_quantile,brier,notes
+"LR/raw (strict, fair)",0.460,0.017,0.016,0.146,Highest AUC direct learner
+"LR/priors (strict, fair)",0.504,0.014,0.018,0.163,EB priors only; bounded score support
+"LR/full (strict, fair)",0.497,0.027,0.033,0.160,Hashed cat + num + priors
+XGB strict cal,0.492,0.015,0.011,0.156,Isotonic on calibration fold
+LGB strict cal,0.490,0.013,0.016,0.156,Isotonic on calibration fold
+Ensemble strict,0.453,0.029,0.023,0.146,Mean of XGB + LGB + LR/raw
+LLM/G1 (raw),0.549,0.154,0.136,0.181,Discrete textual lattice
